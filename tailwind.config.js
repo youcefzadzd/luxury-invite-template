@@ -1,4 +1,18 @@
 /** @type {import('tailwindcss').Config} */
+
+// Reads color values from CSS custom properties (set at runtime in
+// app/layout.js from data/invitationData.js) so Tailwind's opacity
+// modifiers (e.g. text-burgundy/70) keep working while the actual
+// colors stay fully config-driven.
+function withOpacityValue(variable) {
+  return ({ opacityValue }) => {
+    if (opacityValue === undefined) {
+      return `rgb(var(${variable}))`;
+    }
+    return `rgb(var(${variable}) / ${opacityValue})`;
+  };
+}
+
 module.exports = {
   content: [
     "./app/**/*.{js,jsx}",
@@ -8,23 +22,23 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ivory: "#FBF7F0",
+        ivory: withOpacityValue("--color-ivory"),
         beige: {
-          DEFAULT: "#EFE6D8",
-          light: "#F6F0E6",
-          dark: "#DCCBAE",
+          DEFAULT: withOpacityValue("--color-beige"),
+          light: withOpacityValue("--color-beige-light"),
+          dark: withOpacityValue("--color-beige-dark"),
         },
         gold: {
-          DEFAULT: "#B99348",
-          light: "#D9BC7C",
-          dark: "#8C6D2F",
+          DEFAULT: withOpacityValue("--color-gold"),
+          light: withOpacityValue("--color-gold-light"),
+          dark: withOpacityValue("--color-gold-dark"),
         },
         burgundy: {
-          DEFAULT: "#6E1F2B",
-          light: "#8C2E3C",
-          dark: "#4A1420",
+          DEFAULT: withOpacityValue("--color-burgundy"),
+          light: withOpacityValue("--color-burgundy-light"),
+          dark: withOpacityValue("--color-burgundy-dark"),
         },
-        charcoal: "#3A2E26",
+        charcoal: withOpacityValue("--color-charcoal"),
       },
       fontFamily: {
         display: ["var(--font-script)", "cursive"],
@@ -32,12 +46,12 @@ module.exports = {
         body: ["var(--font-body)", "Georgia", "serif"],
       },
       boxShadow: {
-        luxury: "0 20px 60px -15px rgba(58, 46, 38, 0.35)",
-        card: "0 10px 30px -8px rgba(110, 31, 43, 0.15)",
+        luxury: "0 20px 60px -15px rgb(var(--color-charcoal) / 0.35)",
+        card: "0 10px 30px -8px rgb(var(--color-burgundy) / 0.15)",
       },
       backgroundImage: {
         "gold-line":
-          "linear-gradient(90deg, transparent, #B99348, transparent)",
+          "linear-gradient(90deg, transparent, rgb(var(--color-gold)), transparent)",
       },
       animation: {
         shimmer: "shimmer 2.5s ease-in-out infinite",

@@ -3,11 +3,12 @@
 import { motion } from "framer-motion";
 
 export default function Hero({ data }) {
-  const { couple, event } = data;
+  const { couple, event, families } = data;
   const names =
     couple.order?.[0] === "bride"
       ? [couple.brideName, couple.groomName]
       : [couple.groomName, couple.brideName];
+  const hasFamilies = families?.groomFamily || families?.brideFamily;
 
   return (
     <section className="relative min-h-[100svh] flex flex-col items-center justify-center px-6 py-24 text-center bg-gradient-to-b from-beige-light via-ivory to-ivory overflow-hidden">
@@ -62,7 +63,28 @@ export default function Hero({ data }) {
         className="font-serif text-2xl text-charcoal tracking-wide"
       >
         {event.displayDay}, {event.displayDate}
+        {event.displayTime ? ` · ${event.displayTime}` : ""}
       </motion.p>
+
+      {hasFamilies && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
+          className="mt-6 space-y-1"
+        >
+          {families.groomFamily && (
+            <p className="font-body italic text-sm text-charcoal/70">
+              {families.groomFamily}
+            </p>
+          )}
+          {families.brideFamily && (
+            <p className="font-body italic text-sm text-charcoal/70">
+              {families.brideFamily}
+            </p>
+          )}
+        </motion.div>
+      )}
     </section>
   );
 }

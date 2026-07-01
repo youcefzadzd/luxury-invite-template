@@ -8,7 +8,7 @@ export default function WaxSeal({ monogram = "A & Y", size = 84 }) {
         width: size,
         height: size,
         background:
-          "radial-gradient(circle at 35% 30%, #8C2E3C 0%, #6E1F2B 55%, #4A1420 100%)",
+          "radial-gradient(circle at 35% 30%, rgb(var(--color-burgundy-light)) 0%, rgb(var(--color-burgundy)) 55%, rgb(var(--color-burgundy-dark)) 100%)",
         boxShadow:
           "inset 0 2px 6px rgba(0,0,0,0.35), 0 6px 14px rgba(0,0,0,0.4)",
       }}

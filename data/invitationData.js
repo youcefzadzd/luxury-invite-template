@@ -1,50 +1,60 @@
 /**
  * ============================================================
  *  INVITATION CONFIG — the only file you need to edit.
- *  Change names, date, location, text, images and music here.
- *  Every component on the site reads its content from this file.
+ *  كل ما تحتاج تغييره لصنع دعوة زفاف جديدة موجود في هذا الملف فقط.
+ *  لا تعدّل أي ملف آخر — كل الصفحات تقرأ محتواها من هنا.
  * ============================================================
  */
 
 const invitationData = {
-  // Shown in the browser tab and when the link is shared.
+  // عنوان المتصفح والمعاينة عند مشاركة الرابط
   seo: {
-    title: "Amira & Yacine — Wedding Invitation",
+    title: "Youcef & Katia — Wedding Invitation",
     description: "Join us as we celebrate our wedding day.",
   },
 
+  // ===================== العريس والعروس =====================
   couple: {
-    brideName: "Amira",
-    groomName: "Yacine",
-    // Order the names appear in on the envelope monogram and hero title.
-    order: ["groom", "bride"], // e.g. ["bride", "groom"] to flip
+    groomName: "Youcef", // اسم العريس
+    brideName: "Katia", // اسم العروس
+    // ترتيب ظهور الاسمين في الغلاف والعنوان الرئيسي
+    order: ["groom", "bride"], // اجعلها ["bride", "groom"] لعكس الترتيب
   },
 
+  // ===================== أسماء العائلة =====================
+  // اتركها فارغة "" لإخفاء السطر بالكامل من الصفحة
+  families: {
+    groomFamily: "Family Zanoun", // عائلة العريس
+    brideFamily: "", // عائلة العروس
+  },
+
+  // ===================== التاريخ والوقت =====================
   event: {
-    // ISO date-time used by the countdown timer — keep the format exact.
-    dateTimeISO: "2026-09-12T16:00:00",
-    // Freely-styled text shown under the date.
-    displayDate: "12 September 2026",
-    displayDay: "Saturday",
+    // التاريخ والوقت الدقيق المستخدم لحساب العد التنازلي (لا تغيّر الصيغة)
+    dateTimeISO: "2026-08-14T16:00:00",
+    displayDate: "14 August 2026", // التاريخ كما يظهر في الصفحة
+    displayDay: "Friday", // اسم اليوم
+    displayTime: "4:00 PM", // الوقت كما يظهر في الصفحة
     tagline: "Together with their families",
     invitationLine: "request the pleasure of your company",
   },
 
   envelope: {
-    monogramFallback: "A & Y",
+    monogramFallback: "Y & K",
     tapText: "Tap to Open",
     subText: "You're Invited",
   },
 
+  // ===================== الأغنية (الموسيقى) =====================
   music: {
-    // Place an mp3 in /public/audio and point this at it.
+    // ضع رابط أو مسار ملف mp3 هنا (مثال: ملف داخل public/audio أو رابط خارجي)
     src: "/audio/wedding-song.mp3",
     title: "Our Song",
-    // Starts playing automatically the moment the envelope opens
-    // (this counts as a user gesture so autoplay is allowed).
+    // تشغل تلقائيًا لحظة فتح الظرف (يُسمح بهذا لأنه ناتج عن تفاعل المستخدم)
     autoPlayOnOpen: true,
   },
 
+  // ===================== نص الدعوة =====================
   invitationMessage: {
     heading: "With Joyful Hearts",
     body:
@@ -52,7 +62,7 @@ const invitationData = {
       "celebration of our marriage. Your presence would mean the world to " +
       "us as we begin this beautiful new chapter, surrounded by the people " +
       "we love most.",
-    signature: "Amira & Yacine",
+    signature: "Youcef & Katia",
   },
 
   schedule: [
@@ -83,14 +93,18 @@ const invitationData = {
     },
   ],
 
+  // ===================== المكان =====================
   location: {
-    venueName: "The Grand Ballroom",
-    address: "123 Luxury Avenue, Algiers, Algeria",
-    // Google Maps → Share → Embed a map → copy the src URL below.
+    venueName: "AB Parke", // اسم القاعة
+    address: "Bouira, Algeria", // العنوان
+    // Google Maps → مشاركة → تضمين خريطة → انسخ رابط src من كود iframe
+    // ملاحظة: الرابط المختصر (goo.gl) لا يعمل هنا لأنه لا يُعرض داخل iframe —
+    // استعملته فقط لزر الاتجاهات بالأسفل. لعرض خريطة داخل الصفحة، افتح رابطك
+    // في المتصفح ثم Google Maps → مشاركة → "تضمين خريطة" وضع الرابط هنا.
     mapEmbedUrl:
-      "https://www.google.com/maps?q=Algiers%2C+Algeria&output=embed",
-    // Google Maps → Share → copy link, used for "Get Directions".
-    mapLinkUrl: "https://maps.google.com/?q=Algiers,+Algeria",
+      "https://www.google.com/maps?q=AB+Parke%2C+Bouira%2C+Algeria&output=embed",
+    // رابط جوجل ماب الذي أرسلته — يُستخدم لزر "الحصول على الاتجاهات"
+    mapLinkUrl: "https://maps.app.goo.gl/PFApV3L7r9zXFtfQ9",
   },
 
   dressCode: {
@@ -113,7 +127,7 @@ const invitationData = {
       "Your presence at our wedding is the greatest gift of all. Should " +
       "you wish to honor us further, a contribution towards our new home " +
       "would be cherished.",
-    // Leave blank ("") to hide a card entirely.
+    // اتركها فارغة "" لإخفاء البطاقة بالكامل
     registry: {
       label: "",
       url: "",
@@ -129,16 +143,34 @@ const invitationData = {
     heading: "Kindly RSVP",
     subheading: "We look forward to celebrating with you.",
     deadline: "By 1 August 2026",
-    // Leave blank to store responses locally in the browser only.
-    // Set to a URL to POST the RSVP JSON payload to your own endpoint.
+    // اتركها فارغة لتخزين الردود في متصفح الضيف فقط، أو ضع رابط API خاص بك
     submitEndpoint: "",
     confirmationMessage: "Thank you! Your RSVP has been received with love.",
   },
 
   footer: {
-    monogram: "A & Y",
+    monogram: "Y & K",
     note: "We can't wait to celebrate with you.",
-    hashtag: "#AmiraAndYacine2026",
+    hashtag: "#YoucefAndKatia2026",
+  },
+
+  // ===================== ألوان القالب =====================
+  // غيّر أي كود لون (hex) هنا وسيتغيّر لون الموقع كاملاً تلقائيًا —
+  // بدون الحاجة لتعديل أي ملف تصميم أو كود.
+  theme: {
+    colors: {
+      ivory: "#FBF7F0", // الخلفية الأساسية
+      beige: "#EFE6D8", // بيج أساسي (خلفيات الأقسام)
+      beigeLight: "#F6F0E6", // بيج فاتح
+      beigeDark: "#DCCBAE", // بيج غامق (غلاف الدعوة)
+      gold: "#B99348", // الذهبي الأساسي (نصوص وحدود)
+      goldLight: "#D9BC7C", // ذهبي فاتح
+      goldDark: "#8C6D2F", // ذهبي غامق
+      burgundy: "#6E1F2B", // الأحمر الداكن الأساسي (عناوين وأزرار)
+      burgundyLight: "#8C2E3C", // أحمر داكن فاتح
+      burgundyDark: "#4A1420", // أحمر داكن غامق
+      charcoal: "#3A2E26", // لون النص الأساسي
+    },
   },
 };
 

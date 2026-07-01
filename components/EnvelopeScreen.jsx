@@ -35,7 +35,7 @@ export default function EnvelopeScreen({ data, onOpen }) {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(circle at 50% 40%, rgba(185,147,72,0.12), transparent 65%)",
+                "radial-gradient(circle at 50% 40%, rgb(var(--color-gold) / 0.12), transparent 65%)",
             }}
           />
 
@@ -77,7 +77,7 @@ export default function EnvelopeScreen({ data, onOpen }) {
                 style={{
                   clipPath: "polygon(0 0, 100% 0, 50% 100%)",
                   background:
-                    "linear-gradient(160deg, #F6F0E6 0%, #DCCBAE 100%)",
+                    "linear-gradient(160deg, rgb(var(--color-beige-light)) 0%, rgb(var(--color-beige-dark)) 100%)",
                   transformStyle: "preserve-3d",
                 }}
                 animate={{

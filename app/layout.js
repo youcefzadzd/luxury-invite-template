@@ -1,5 +1,6 @@
 import { Great_Vibes, Playfair_Display, Cormorant_Garamond } from "next/font/google";
 import invitationData from "@/data/invitationData";
+import { buildThemeCssVariables } from "@/lib/theme";
 import "./globals.css";
 
 const scriptFont = Great_Vibes({
@@ -33,12 +34,19 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: "#EFE6D8",
+  themeColor: invitationData.theme.colors.beige,
 };
 
 export default function RootLayout({ children }) {
+  const themeCssVariables = buildThemeCssVariables(invitationData.theme.colors);
+
   return (
     <html lang="en">
+      <head>
+        <style
+          dangerouslySetInnerHTML={{ __html: `:root { ${themeCssVariables} }` }}
+        />
+      </head>
       <body
         className={`${scriptFont.variable} ${serifFont.variable} ${bodyFont.variable} bg-ivory text-charcoal antialiased`}
       >

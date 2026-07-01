@@ -8,20 +8,41 @@ timer, background music, and a full set of invitation sections.
 ## Customize everything from one file
 
 Open [`data/invitationData.js`](data/invitationData.js) and edit the values.
-Every component on the site reads from this file — you never need to touch
-component code to reskin the invitation for a new couple:
+**This is the only file you ever need to touch** — every page and every
+color reads from it, nothing is hardcoded in the components.
 
-- `couple` — names and display order
-- `event` — wedding date/time (drives the countdown) and tagline text
-- `envelope` — monogram and tap-to-open copy
-- `music` — path to your mp3 and whether it auto-plays on open
-- `invitationMessage` — the welcome paragraph and signature
-- `schedule` — the day's timeline (add/remove items freely)
-- `location` — venue name, address, and a Google Maps embed URL
-- `dressCode` — style, description, and the colour swatches shown
-- `gift` — message, optional registry link and/or bank transfer details
-- `rsvp` — heading, deadline text, and where responses are sent
-- `footer` — closing monogram, note and hashtag
+| Want to change...        | Field in `invitationData.js`                          |
+| ------------------------- | ------------------------------------------------------ |
+| Groom's name               | `couple.groomName`                                      |
+| Bride's name                | `couple.brideName`                                       |
+| Wedding date & time (countdown) | `event.dateTimeISO` (exact format, drives the timer) |
+| Date/time as displayed on the page | `event.displayDate`, `event.displayDay`, `event.displayTime` |
+| Venue name                  | `location.venueName`                                     |
+| Address                     | `location.address`                                       |
+| Google Maps link            | `location.mapEmbedUrl` (embed) and `location.mapLinkUrl` (directions button) |
+| Song / background music     | `music.src`                                               |
+| Groom's family name          | `families.groomFamily`                                    |
+| Bride's family name           | `families.brideFamily`                                    |
+| Invitation text              | `invitationMessage.heading` and `invitationMessage.body` |
+| Template colors (whole site) | `theme.colors` — every hex code in this block           |
+| Schedule / timeline          | `schedule` (array — add/remove items freely)             |
+| Dress code                   | `dressCode`                                               |
+| Gift preference               | `gift`                                                    |
+| RSVP text & where replies go  | `rsvp`                                                    |
+| Footer note & hashtag         | `footer`                                                   |
+
+Every field has an Arabic comment above it in the file explaining what it
+controls, so you can find things quickly.
+
+### How the color system works
+
+`theme.colors` holds every hex code used across the site (`ivory`, `beige`,
+`gold`, `burgundy`, `charcoal`, each with light/dark variants). These are
+converted into CSS variables at build time (`lib/theme.js` +
+`app/layout.js`) and every component — from the envelope's wax seal to the
+RSVP button — reads its color from those variables. Change a hex code in
+`theme.colors` and the entire site recolors itself; no component file or
+Tailwind config needs to be touched.
 
 ## Adding your own media
 
@@ -39,7 +60,7 @@ component code to reskin the invitation for a new couple:
 By default, RSVP submissions are saved to the browser's `localStorage`
 (key `rsvps`) — fine for a lightweight, no-backend invitation. To collect
 them centrally, set `rsvp.submitEndpoint` in the config to any URL that
-accepts a JSON POST body (`{ name, attending, guests, message }|`), e.g. a
+accepts a JSON POST body (`{ name, attending, guests, message }`), e.g. a
 serverless function, Formspree, or your own API route.
 
 ## Run locally
@@ -60,6 +81,7 @@ Visit http://localhost:3000.
 - Fonts (`Great Vibes` for the script/display type, `Playfair Display` for
   headings, `Cormorant Garamond` for body text) are loaded via
   `next/font/google` in `app/layout.js`.
-- Colours live in `tailwind.config.js` under `ivory`, `beige`, `gold`, and
-  `burgundy` — tweak them there if you want a different palette across the
-  whole site.
+- Colors are driven entirely by `data/invitationData.js` → `theme.colors`
+  (see above). `tailwind.config.js` and `app/globals.css` read the
+  resulting CSS variables — you shouldn't need to edit either file to
+  reskin an invitation.
