@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-body), Georgia, serif;
+}
+
+::selection {
+  background: #b99348;
+  color: #fbf7f0;
+}
+
+/* Thin decorative ornament rule used between headings and content */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  width: 2.5rem;
+  background: linear-gradient(90deg, transparent, #b99348);
+}
+.ornament::after {
+  background: linear-gradient(90deg, #b99348, transparent);
+}
+
+/* Custom scrollbar, gold on ivory */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fbf7f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9bc7c;
+  border-radius: 999px;
+}
+
+.invite-card {
+  max-width: 30rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
