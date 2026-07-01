@@ -97,12 +97,9 @@ const invitationData = {
   location: {
     venueName: "AB Parke", // اسم القاعة
     address: "Bouira, Algeria", // العنوان
-    // Google Maps → مشاركة → تضمين خريطة → انسخ رابط src من كود iframe
-    // ملاحظة: الرابط المختصر (goo.gl) لا يعمل هنا لأنه لا يُعرض داخل iframe —
-    // استعملته فقط لزر الاتجاهات بالأسفل. لعرض خريطة داخل الصفحة، افتح رابطك
-    // في المتصفح ثم Google Maps → مشاركة → "تضمين خريطة" وضع الرابط هنا.
+    // إحداثيات دقيقة لقاعة AB Park (استخرجتها من الرابط المختصر الذي أرسلته)
     mapEmbedUrl:
-      "https://www.google.com/maps?q=AB+Parke%2C+Bouira%2C+Algeria&output=embed",
+      "https://www.google.com/maps?q=36.3845211,3.8750384&z=16&output=embed",
     // رابط جوجل ماب الذي أرسلته — يُستخدم لزر "الحصول على الاتجاهات"
     mapLinkUrl: "https://maps.app.goo.gl/PFApV3L7r9zXFtfQ9",
   },
